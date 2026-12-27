@@ -1,0 +1,29 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Ezidi Keyboard Test</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#e8edf3;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:#20242a}
+.wrap{max-width:900px;margin:20px auto;padding:16px}.card{background:#f5f6f8;border-radius:22px;padding:14px;box-shadow:0 6px 24px #0001}
+h1{font-size:22px;margin:4px 0 12px}.note{font-size:13px;color:#667085;margin-bottom:12px}
+textarea{width:100%;height:100px;border:1px solid #d5d9df;border-radius:12px;padding:12px;font-size:20px;background:white}
+.krow{display:flex;gap:5px;margin:7px 0;justify-content:center}.key{flex:1;min-width:0;height:52px;border:0;border-radius:7px;background:white;box-shadow:0 1px 2px #0002;font-size:21px;color:#20242a}
+.key.dim{background:#d6dbe2;font-size:15px}.key.wide{flex:1.6}.key.space{flex:5}.key.small{font-size:14px}
+#emoji{display:none;overflow-x:auto;white-space:nowrap;padding:8px 0}.cats button{border:0;background:#e1e5eb;border-radius:8px;padding:8px 12px;margin:3px}.grid{display:grid;grid-template-columns:repeat(8,1fr);gap:4px}.grid button{font-size:24px;padding:8px 0;border:0;background:transparent}
+@media(max-width:600px){.wrap{margin:0;padding:7px}.key{height:46px;font-size:18px}.grid{grid-template-columns:repeat(8,1fr)}}
+</style><div class="wrap"><div class="card"><h1>EZIDI KEYBOARD — TEST PREVIEW</h1><div class="note">Preloaded letters · 11 / 11 / 10 · browser chat simulator (not system-wide)</div>
+<textarea id="out" placeholder="Type here with the Ezidi keyboard…"></textarea>
+<div id="letters"></div><div class="krow"><button class="key dim" onclick="symbols()">123</button><button class="key dim" onclick="showEmoji()">😊</button><button class="key" onclick="comma()">!?.,</button><button class="key" onclick="marks()">◌</button><button class="key space" onclick="space()">space</button><button class="key dim" onclick="del()">⌫</button><button class="key dim" onclick="enter()">↵</button></div>
+<div id="emoji"><div class="cats" id="cats"></div><div class="grid" id="emgrid"></div><button class="key dim" onclick="hideEmoji()">ABC</button></div>
+<div id="symbols" style="display:none"></div></div></div>
+<script>
+const rows=[["𐺜","𐺤","𐺦","𐺍","𐺄","𐺨","𐺣","𐺥","𐺣𐺣","𐺉","𐺂"],["𐺀","𐺑","𐺋","𐺟","𐺧","𐺐","𐺝","𐺠","𐺒","𐺕","𐺏"],["𐺊","𐺆","𐺇","𐺚","𐺁","𐺢","𐺡","𐺘","𐺗","𐺱"]];
+const extra=["𐺃","𐺈","𐺎","𐺙","𐺛","𐺞","𐺰","𐺩","𐺅","𐺌","𐺓","𐺔","𐺖"];
+const cats=[["😀","😃","😄","😁","😆","😅","😂","🤣","🥲","😊","😇","🙂","🙃","😉","😍","🥰","😘","😋","😎","🤩","🥳","😭","😡","🤔","🤗","🙏","👏","👍","👎","❤️","💔","🔥","✨","🎉"],["👋","🤚","🖐️","✋","👌","🤌","✌️","🤞","🤟","🤘","🤙","👈","👉","👆","👇","✊","👊","👏","🙌","🤝","💪"],["🐶","🐱","🐭","🐹","🐰","🦊","🐻","🐼","🐨","🐯","🦁","🐮","🐷","🐸","🐵","🦄","🐔","🦅","🦉","🦋","🐢","🐬"],["🍏","🍎","🍐","🍊","🍋","🍌","🍉","🍇","🍓","🫐","🍒","🍑","🥭","🍍","🥥","🥝","🍅","🥑","🥦","🥕","🌽","🍞","🧀","🍕","🍔","🍟"]];
+const out=document.getElementById('out');function insert(s){out.value+=s;out.focus()}
+function draw(){let root=document.getElementById('letters');root.innerHTML='';rows.forEach(r=>{let d=document.createElement('div');d.className='krow';r.forEach(c=>{let b=document.createElement('button');b.className='key';b.textContent=c;b.onclick=()=>insert(c);b.oncontextmenu=e=>{e.preventDefault();let x=extra.join('  ');if(confirm('Alternate letters: '+x+'\nChoose one by prompt index (1-'+extra.length+')')){let n=prompt('Enter alternate number');if(n&&extra[+n-1])insert(extra[+n-1])}};d.append(b)});root.append(d)})}
+function comma(){insert(',')}function space(){if(out.value.endsWith(',')){out.value=out.value.slice(0,-1)+'. '}else insert(' ')}function del(){out.value=out.value.slice(0,-1)}function enter(){insert('\n')}
+function marks(){let m=prompt('Choose mark: 1 𐺫   2 𐺬   3 𐺭');if(m)insert(['𐺫','𐺬','𐺭'][+m-1]||'')}
+function symbols(){document.getElementById('letters').innerHTML='';let s=document.getElementById('symbols');s.style.display='block';s.innerHTML='';[['1','2','3','4','5','6','7','8','9','0'],['@','#','$','%','&','-','+','(',')','/'],['*','"',"'",':',';','!','?','=','_'],['~','`','|','•','√','π','÷','×','¶','∆']].forEach(r=>{let d=document.createElement('div');d.className='krow';r.forEach(c=>{let b=document.createElement('button');b.className='key';b.textContent=c;b.onclick=()=>insert(c);d.append(b)});s.append(d)});let b=document.createElement('button');b.className='key dim';b.textContent='ABC';b.onclick=()=>{s.style.display='none';draw()};s.append(b)}
+function showEmoji(){document.getElementById('letters').style.display='none';document.getElementById('emoji').style.display='block';let c=document.getElementById('cats');c.innerHTML='';['◷','☺','♧','♨'].forEach((x,i)=>{let b=document.createElement('button');b.textContent=x;b.onclick=()=>emojiCat(i);c.append(b)});emojiCat(0)}
+function emojiCat(i){let g=document.getElementById('emgrid');g.innerHTML='';cats[i].forEach(e=>{let b=document.createElement('button');b.textContent=e;b.onclick=()=>insert(e);g.append(b)})}
+function hideEmoji(){document.getElementById('emoji').style.display='none';document.getElementById('letters').style.display='block'}
+draw();
+</script></html>

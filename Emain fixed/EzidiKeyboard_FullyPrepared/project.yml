@@ -1,0 +1,42 @@
+name: EzidiKeyboard
+options:
+  bundleIdPrefix: org.ezidi
+  deploymentTarget:
+    iOS: "16.0"
+settings:
+  base:
+    SWIFT_VERSION: "5.0"
+    MARKETING_VERSION: "1.0"
+    CURRENT_PROJECT_VERSION: "1"
+targets:
+  EzidiKeyboard:
+    type: application
+    platform: iOS
+    scheme: {}
+    sources:
+      - path: EzidiKeyboard/CompanionApp
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: org.ezidi.keyboard
+        INFOPLIST_KEY_CFBundleDisplayName: Ezidi Keyboard
+        GENERATE_INFOPLIST_FILE: YES
+        INFOPLIST_KEY_UILaunchScreen_Generation: YES
+        TARGETED_DEVICE_FAMILY: "1,2"
+    dependencies:
+      - target: EzidiKeyboardExtension
+        embed: true
+  EzidiKeyboardExtension:
+    type: app-extension
+    platform: iOS
+    sources:
+      - path: EzidiKeyboard/KeyboardExtension
+      - path: EzidiKeyboard/Shared/default-layout.json
+        buildPhase: resources
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: org.ezidi.keyboard.extension
+        INFOPLIST_FILE: EzidiKeyboard/KeyboardExtension/Info.plist
+        GENERATE_INFOPLIST_FILE: NO
+        APPLICATION_EXTENSION_API_ONLY: YES
+        SKIP_INSTALL: YES
+        TARGETED_DEVICE_FAMILY: "1,2"
